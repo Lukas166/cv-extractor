@@ -603,13 +603,22 @@ function extractExperience(lines) {
         const right = sepMatch[2].trim();
         if (JOB_TITLE_RE.test(left)) {
           current.title = left;
-          // right may contain "Company, Location | Period"
-          const rParts = right.split(/[|,]/).map(p => p.trim());
-          current.company = rParts[0] || '';
-          if (rParts[1]) {
-            const yr = right.match(RE.yearRange);
-            if (yr) { current.period = yr[0]; current.company = rParts[0]; }
-            else current.location = rParts[1];
+          // right may be "Company, Inc." or "Company, Location | Period"
+          // Split on pipe only (not comma) to separate company+location from period
+          const pipeParts = right.split(/\s*\|\s*/).map(p => p.trim());
+          const companyPart = pipeParts[0]; // e.g. "Stripe, Inc." or "Google"
+          // Check if the second comma-segment looks like a company suffix (Inc., Ltd etc.)
+          const COMPANY_SUFFIX = /^(inc\.?|ltd\.?|llc\.?|co\.?|corp\.?|plc\.?)$/i;
+          const companySegments = companyPart.split(',').map(p => p.trim());
+          if (companySegments.length > 1 && COMPANY_SUFFIX.test(companySegments[companySegments.length - 1])) {
+            // Rejoin: "Stripe, Inc."
+            current.company = companySegments.join(', ');
+          } else {
+            current.company = companySegments[0];
+          }
+          const yr = right.match(RE.yearRange);
+          if (yr) {
+            current.period = yr[0];
           }
         } else {
           current.company = left;
@@ -636,7 +645,8 @@ function extractExperience(lines) {
         const yr = l.match(RE.yearRange);
         if (yr) {
           current.period = yr[0];
-          const rest = l.replace(yr[0], '').replace(/[|,]/g, '').trim();
+          // Strip the matched period text and pipe separators, but preserve commas (for "City, State")
+          const rest = l.replace(yr[0], '').replace(/\|/g, '').replace(/^\s*[,\s]+|[,\s]+$/g, '').trim();
           if (rest && !current.location) current.location = rest;
         } else if (isBullet) {
           current.description.push(l.replace(/^[•\-–—*>]\s*/, ''));
