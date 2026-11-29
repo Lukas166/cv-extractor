@@ -1,0 +1,60 @@
+Siti Rahayu
+UI/UX Designer | Desainer Produk Digital
+
+siti.rahayu@email.co.id | 0857-1234-5678
+Yogyakarta, DIY
+linkedin.com/in/sitirahayu | behance.net/sitirahayu
+
+TENTANG SAYA
+Desainer UI/UX berpengalaman 5 tahun dalam merancang pengalaman digital yang intuitif dan berpusat pada pengguna. Spesialisasi dalam desain aplikasi mobile dan web dengan pendekatan human-centered design.
+
+PENDIDIKAN
+Sarjana Desain Komunikasi Visual
+Institut Seni Indonesia, Yogyakarta | 2015 – 2019
+IPK: 3.68 / 4.00
+
+Diploma Interaction Design
+Coursera / Google UX Design Certificate | 2020
+
+PENGALAMAN KERJA
+UI/UX Designer Lead — Bukalapak
+Yogyakarta / Remote | Januari 2022 – Sekarang
+- Memimpin tim desain beranggotakan 4 orang dalam merancang ulang aplikasi mobile Bukalapak (10 juta+ pengguna).
+- Mengimplementasikan design system berbasis Figma yang mengurangi waktu desain 30%.
+- Melakukan user research dan usability testing dengan 50+ responden per siklus.
+
+UI/UX Designer — Blibli
+Jakarta, Indonesia | Juli 2019 – Desember 2021
+- Mendesain antarmuka fitur checkout yang meningkatkan konversi sebesar 25%.
+- Berkolaborasi dengan tim engineering dan product dalam sprint agile dua mingguan.
+
+Desainer Freelance
+2017 – 2019
+- Mengerjakan lebih dari 30 proyek desain UI/UX untuk startup lokal dan UMKM.
+
+KEAHLIAN TEKNIS
+Design Tools: Figma, Adobe XD, Sketch, InVision, Zeplin
+Prototyping: ProtoPie, Principle, Framer
+Research: User Interview, Usability Testing, Card Sorting, Heuristic Evaluation
+Lainnya: HTML/CSS (dasar), Design System, Atomic Design, WCAG Accessibility
+
+SOFT SKILLS
+Kreativitas, Empati, Kolaborasi, Komunikasi Visual, Manajemen Proyek, Berpikir Kritis
+
+BAHASA
+Indonesia (Native), Inggris (Profesional), Jawa (Native)
+
+SERTIFIKASI
+Google UX Design Certificate (Coursera) — 2020
+Figma Advanced Design — 2021
+Adobe Certified Expert (ACE) — 2022
+
+PROYEK
+Redesain Aplikasi E-Commerce (2023)
+Redesain lengkap pengalaman belanja mobile untuk Bukalapak. Metode: Design Thinking, Double Diamond. Tools: Figma, ProtoPie.
+
+Aplikasi Kesehatan Mental (2022)
+Desain UI/UX untuk aplikasi kesehatan mental berbasis CBT untuk remaja. Tools: Figma, Maze.
+
+Design System "ClearUI" (2021)
+Membangun design system reusable berbasis atomic design untuk tim produk. Tools: Figma, Storybook.

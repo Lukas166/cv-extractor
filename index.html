@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVInsight — CV Information Extractor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#0F62FE"/>
+          <path d="M8 10h10M8 16h16M8 22h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="24" cy="10" r="2.5" fill="#fff"/>
+        </svg>
+        <div>
+          <span class="brand-name">CVInsight</span>
+          <span class="brand-tagline">CV Information Extractor</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge badge-local">100% Local Processing</span>
+        <span class="badge badge-free">No AI API</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="main-layout">
+
+    <!-- ========== LEFT PANEL: INPUT ========== -->
+    <section class="panel panel-input" aria-label="Input Panel">
+
+      <div class="panel-header">
+        <h2 class="panel-title">Upload CV</h2>
+        <p class="panel-subtitle">Supports PDF, TXT, or paste text directly</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="tab-bar" role="tablist" aria-label="Input method">
+        <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="upload"  id="tab-upload">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 01.707.293l4 4a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L6.707 7.707A1 1 0 015.293 6.293l4-4A1 1 0 0110 2zM3 16a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/></svg>
+          Upload File
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="paste"  id="tab-paste">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+          Paste Text
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="sample" id="tab-sample">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+          Sample CV
+        </button>
+      </div>
+
+      <!-- Tab: Upload File -->
+      <div class="tab-content active" id="content-upload">
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Drop zone for CV files">
+          <svg class="drop-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 6v24M15 15l9-9 9 9" stroke="#0F62FE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 34v4a2 2 0 002 2h28a2 2 0 002-2v-4" stroke="#697077" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <p class="drop-title">Drag & drop your CV here</p>
+          <p class="drop-sub">or click to browse</p>
+          <p class="drop-formats">Supported: PDF, TXT • Max 10 MB</p>
+          <input type="file" id="fileInput" accept=".pdf,.txt" hidden aria-label="File input" />
+        </div>
+        <div class="file-preview hidden" id="filePreview">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="file-icon"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>
+          <div class="file-info">
+            <span class="file-name" id="fileName">—</span>
+            <span class="file-size" id="fileSize">—</span>
+          </div>
+          <button class="btn-icon" id="removeFile" aria-label="Remove file" title="Remove file">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Paste Text -->
+      <div class="tab-content" id="content-paste">
+        <div class="form-group">
+          <label class="form-label" for="cvTextarea">Paste CV text</label>
+          <textarea
+            id="cvTextarea"
+            class="form-textarea"
+            rows="14"
+            placeholder="Paste the full CV text here…&#10;&#10;Example:&#10;John Doe&#10;john.doe@email.com | +62 812-3456-7890&#10;&#10;Education&#10;…"
+            aria-label="CV text input"
+          ></textarea>
+          <div class="char-counter"><span id="charCount">0</span> characters</div>
+        </div>
+      </div>
+
+      <!-- Tab: Sample CV -->
+      <div class="tab-content" id="content-sample">
+        <p class="sample-desc">Choose a fictitious sample CV to test the extraction engine:</p>
+        <div class="sample-grid">
+          <button class="sample-card" data-sample="en" aria-label="Load English sample CV">
+            <span class="sample-flag">🇺🇸</span>
+            <span class="sample-name">Alexandra Rivera</span>
+            <span class="sample-role">Software Engineer — English CV</span>
+          </button>
+          <button class="sample-card" data-sample="id" aria-label="Load Indonesian sample CV">
+            <span class="sample-flag">🇮🇩</span>
+            <span class="sample-name">Budi Santoso</span>
+            <span class="sample-role">Data Analyst — Indonesian CV</span>
+          </button>
+          <button class="sample-card" data-sample="en2" aria-label="Load second English sample CV">
+            <span class="sample-flag">🇬🇧</span>
+            <span class="sample-name">James Whitmore</span>
+            <span class="sample-role">Product Manager — English CV</span>
+          </button>
+          <button class="sample-card" data-sample="id2" aria-label="Load second Indonesian sample CV">
+            <span class="sample-flag">🇮🇩</span>
+            <span class="sample-name">Siti Rahayu</span>
+            <span class="sample-role">UI/UX Designer — Indonesian CV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Error / info banner -->
+      <div class="alert alert-error hidden" id="alertError" role="alert"></div>
+
+      <!-- Action Buttons -->
+      <div class="action-row">
+        <button class="btn btn-primary" id="btnExtract" aria-label="Extract CV information">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 11-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+          Extract Information
+        </button>
+        <button class="btn btn-ghost" id="btnReset" aria-label="Reset application">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+          Reset
+        </button>
+      </div>
+
+      <!-- Loading state -->
+      <div class="loading-state hidden" id="loadingState" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <span id="loadingMsg">Processing CV…</span>
+      </div>
+
+    </section>
+
+    <!-- ========== RIGHT PANEL: RESULTS ========== -->
+    <section class="panel panel-results" aria-label="Extraction Results">
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <svg class="empty-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="8" width="44" height="52" rx="4" stroke="#C1C7CD" stroke-width="2.5"/>
+          <path d="M20 20h24M20 28h24M20 36h16" stroke="#C1C7CD" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="48" cy="48" r="10" fill="#E8F1FF" stroke="#0F62FE" stroke-width="2"/>
+          <path d="M48 44v4l3 2" stroke="#0F62FE" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <h3 class="empty-title">No extraction yet</h3>
+        <p class="empty-desc">Upload a CV, paste text, or select a sample CV, then click <strong>Extract Information</strong>.</p>
+      </div>
+
+      <!-- Results Dashboard (hidden until extracted) -->
+      <div class="results-dashboard hidden" id="resultsDashboard">
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+          <div class="candidate-hero">
+            <div class="candidate-avatar" id="candidateAvatar" aria-hidden="true">?</div>
+            <div class="candidate-meta">
+              <h2 class="candidate-name" id="candidateName">—</h2>
+              <div class="candidate-contacts" id="candidateContacts"></div>
+            </div>
+          </div>
+          <div class="export-row">
+            <button class="btn btn-sm btn-outline" id="btnCopy" title="Copy extracted data as text">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+              Copy
+            </button>
+            <button class="btn btn-sm btn-outline" id="btnExportCSV" title="Export as CSV">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              CSV
+            </button>
+            <button class="btn btn-sm btn-outline" id="btnExportJSON" title="Export as JSON">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="statsBar"></div>
+
+        <!-- Tabs inside results -->
+        <div class="result-tabs" role="tablist" aria-label="Result sections">
+          <button class="rtab active" data-rtab="profile"    role="tab">Profile</button>
+          <button class="rtab"        data-rtab="education"  role="tab">Education</button>
+          <button class="rtab"        data-rtab="experience" role="tab">Experience</button>
+          <button class="rtab"        data-rtab="skills"     role="tab">Skills</button>
+          <button class="rtab"        data-rtab="others"     role="tab">Others</button>
+          <button class="rtab"        data-rtab="rawtext"    role="tab">Raw Text</button>
+        </div>
+
+        <!-- Profile Tab -->
+        <div class="rtab-content active" id="rtab-profile">
+          <table class="info-table" id="profileTable">
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Education Tab -->
+        <div class="rtab-content" id="rtab-education">
+          <div id="educationList" class="timeline"></div>
+        </div>
+
+        <!-- Experience Tab -->
+        <div class="rtab-content" id="rtab-experience">
+          <div id="experienceList" class="timeline"></div>
+        </div>
+
+        <!-- Skills Tab -->
+        <div class="rtab-content" id="rtab-skills">
+          <div id="skillsContent"></div>
+        </div>
+
+        <!-- Others Tab -->
+        <div class="rtab-content" id="rtab-others">
+          <div id="othersContent"></div>
+        </div>
+
+        <!-- Raw Text Tab -->
+        <div class="rtab-content" id="rtab-rawtext">
+          <pre class="raw-text" id="rawTextContent"></pre>
+        </div>
+
+        <!-- Missing Info Banner -->
+        <div class="missing-banner hidden" id="missingBanner">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="missing-icon"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <div>
+            <strong>Some fields were not found:</strong>
+            <span id="missingList"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="app-footer">
+    <span>CVInsight &copy; 2026 — All processing is done locally in your browser. No data is sent to any server.</span>
+  </footer>
+
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

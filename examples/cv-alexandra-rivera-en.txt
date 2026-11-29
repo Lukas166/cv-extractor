@@ -1,0 +1,62 @@
+Alexandra Rivera
+Senior Software Engineer
+
+Email: alexandra.rivera@email.com
+Phone: +1 (415) 555-0192
+Location: San Francisco, CA
+LinkedIn: linkedin.com/in/alexandrarivera
+Portfolio: github.com/alex-rivera
+
+SUMMARY
+Results-driven software engineer with 7+ years of experience building scalable web applications and distributed systems. Passionate about clean code, developer tooling, and open source contribution.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Berkeley | 2013 – 2017
+GPA: 3.85 / 4.00
+
+Master of Science in Software Engineering
+Stanford University | 2017 – 2019
+GPA: 3.90 / 4.00
+
+WORK EXPERIENCE
+Senior Software Engineer — Stripe, Inc.
+San Francisco, CA | January 2022 – Present
+- Architected and led development of a real-time fraud detection pipeline processing 50M+ transactions/day.
+- Reduced API latency by 40% through query optimization and intelligent caching strategies.
+- Mentored 5 junior engineers and conducted 200+ code reviews.
+
+Software Engineer — Airbnb
+San Francisco, CA | June 2019 – December 2021
+- Built scalable microservices for payment processing using Node.js and gRPC.
+- Collaborated with product and design teams to ship 3 major platform features.
+- Improved test coverage from 62% to 91% across 15 core services.
+
+Software Engineering Intern — Google
+Mountain View, CA | June 2017 – August 2017
+- Developed internal tooling for performance monitoring using Python and Prometheus.
+
+TECHNICAL SKILLS
+Programming: Python, JavaScript/TypeScript, Go, Java, SQL
+Frameworks: React, Node.js, Express, Django, FastAPI, gRPC
+Cloud & DevOps: AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, Terraform, CI/CD
+Databases: PostgreSQL, Redis, Elasticsearch, MongoDB
+Other: REST API, GraphQL, Microservices, System Design, TDD
+
+SOFT SKILLS
+Leadership, Mentoring, Problem Solving, Communication, Collaboration, Adaptability, Attention to Detail
+
+LANGUAGES
+English (Native), Spanish (Intermediate), Mandarin (Beginner)
+
+CERTIFICATIONS
+AWS Certified Solutions Architect – Professional (2023)
+Google Cloud Professional Data Engineer (2022)
+Certified Kubernetes Administrator (CKA) (2021)
+
+PROJECTS
+Realtime Collaborative Editor (2020)
+Built a Google Docs-like collaborative text editor using CRDT and WebSockets. Stack: TypeScript, React, Node.js, Redis.
+
+OpenMetrics Dashboard (2019)
+Open-source observability dashboard with 1.2k GitHub stars. Stack: Python, Grafana, Prometheus.

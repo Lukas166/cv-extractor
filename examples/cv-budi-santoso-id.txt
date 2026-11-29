@@ -1,0 +1,59 @@
+Budi Santoso
+Analis Data Senior
+
+Email: budi.santoso@email.co.id
+Telepon: +62 812-3456-7890
+Domisili: Jakarta Selatan, DKI Jakarta
+LinkedIn: linkedin.com/in/budisantoso
+GitHub: github.com/budi-santoso
+
+PROFIL
+Analis data berpengalaman dengan keahlian dalam pengolahan data skala besar, visualisasi data, dan pengembangan model prediktif. Berkomitmen memberikan wawasan berbasis data yang mendukung keputusan bisnis strategis.
+
+PENDIDIKAN
+Sarjana Statistika
+Universitas Indonesia | 2014 – 2018
+IPK: 3.72 / 4.00
+
+Magister Ilmu Data
+Institut Teknologi Bandung | 2019 – 2021
+IPK: 3.85 / 4.00
+
+PENGALAMAN KERJA
+Data Analyst Senior — Gojek
+Jakarta, Indonesia | Februari 2022 – Sekarang
+- Membangun pipeline ETL otomatis yang mengolah 20 juta baris data transaksi per hari menggunakan Apache Spark dan Airflow.
+- Mengembangkan dashboard analitik real-time menggunakan Tableau dan Power BI untuk tim manajemen C-level.
+- Meningkatkan akurasi model prediksi permintaan driver sebesar 18% menggunakan XGBoost.
+
+Data Analyst — Tokopedia
+Jakarta, Indonesia | Agustus 2018 – Januari 2022
+- Menganalisis perilaku pengguna dari 10 juta+ pengguna aktif bulanan untuk optimasi konversi.
+- Membuat laporan otomatis menggunakan Python dan Google Sheets API, menghemat 15 jam kerja per minggu.
+- Memimpin proyek segmentasi pelanggan menggunakan K-Means Clustering.
+
+KETERAMPILAN TEKNIS
+Bahasa Pemrograman: Python, R, SQL, Scala
+Analitik & ML: Pandas, NumPy, Scikit-learn, TensorFlow, XGBoost, PySpark
+Visualisasi: Tableau, Power BI, Matplotlib, Seaborn, Plotly
+Cloud & Big Data: Google BigQuery, AWS Redshift, Apache Spark, Airflow, dbt
+Database: PostgreSQL, MySQL, MongoDB
+
+SOFT SKILLS
+Pemecahan Masalah, Komunikasi, Kerja Tim, Manajemen Waktu, Berpikir Analitis, Detail-Oriented
+
+BAHASA
+Indonesia (Native), Inggris (Profesional), Mandarin (Dasar)
+
+SERTIFIKASI
+Google Professional Data Engineer (2023)
+AWS Certified Data Analytics – Specialty (2022)
+Tableau Desktop Specialist (2021)
+Microsoft Azure Data Scientist Associate (2022)
+
+PROYEK
+Sistem Prediksi Permintaan Real-Time (2022)
+Membangun sistem prediksi permintaan driver berbasis ML menggunakan data historis 2 tahun. Stack: Python, Airflow, BigQuery, Looker.
+
+Dashboard Analitik Penjualan (2021)
+Dashboard interaktif untuk monitoring KPI penjualan harian menggunakan Dash dan Plotly. Stack: Python, Plotly Dash, PostgreSQL.

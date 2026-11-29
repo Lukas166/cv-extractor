@@ -1,0 +1,49 @@
+James Whitmore
+Product Manager | Strategic Thinker | Growth Driver
+
+james.whitmore@email.com | +44 7700 900123
+London, United Kingdom
+linkedin.com/in/jameswhitmore | https://jameswhitmore.io
+
+About Me
+Product leader with 9 years of experience driving product strategy across SaaS, fintech, and e-commerce. Proven track record of launching products from 0 to 1 and scaling them to millions of users.
+
+Education
+Bachelor of Arts in Economics
+University of Oxford | 2010 – 2013
+
+Executive MBA (Product & Innovation Track)
+London Business School | 2016 – 2018
+
+Work Experience
+Head of Product — Revolut
+London, UK | March 2021 – Present
+- Spearheaded the launch of Revolut's savings product, acquiring 1.2M users in 6 months.
+- Managed a cross-functional team of 18 (engineering, design, data, marketing).
+- Defined and executed a 3-year product roadmap aligned with €500M ARR growth target.
+
+Senior Product Manager — Deliveroo
+London, UK | January 2018 – February 2021
+- Owned the restaurant partner onboarding experience, reducing time-to-first-order from 14 days to 4 days.
+- Increased restaurant NPS by 22 points through iterative UX improvements.
+
+Product Manager — Skyscanner
+Edinburgh, UK | September 2014 – December 2017
+- Launched a price alert feature used by 8M+ monthly active users.
+
+Skills
+Product Strategy, Roadmap Planning, OKRs, A/B Testing, User Research, Data Analysis, Agile/Scrum, Stakeholder Management
+
+Soft Skills
+Leadership, Strategic Thinking, Communication, Negotiation, Empathy, Decision Making
+
+Languages
+English (Native), French (Intermediate), German (Basic)
+
+Certifications
+Certified Scrum Product Owner (CSPO) — Scrum Alliance, 2020
+Product Management Certificate — Pragmatic Institute, 2019
+
+Projects
+AI-Powered Budget Planner (2022)
+Conceptualised and launched an in-app AI budget planner for Revolut, powered by OpenAI GPT. Reached 400K active users within 3 months.
