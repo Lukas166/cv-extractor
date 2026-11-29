@@ -869,6 +869,7 @@ let state = {
   activeResultTab: 'profile',
   uploadedFile: null,
   extractedData: null,
+  editMode: false,
 };
 
 /* ============================================================
@@ -916,9 +917,12 @@ const dom = {
   rawText:     $('rawTextContent'),
   missingBanner:$('missingBanner'),
   missingList: $('missingList'),
-  btnCopy:     $('btnCopy'),
-  btnExportCSV:$('btnExportCSV'),
-  btnExportJSON:$('btnExportJSON'),
+  btnCopy:        $('btnCopy'),
+  btnExportCSV:   $('btnExportCSV'),
+  btnExportJSON:  $('btnExportJSON'),
+  btnEditToggle:  $('btnEditToggle'),
+  btnEditDone:    $('btnEditDone'),
+  editModeBanner: $('editModeBanner'),
 };
 
 /* ============================================================
@@ -1089,42 +1093,23 @@ function initExtract() {
   });
 }
 
-/* ============================================================
-   RESET
-   ============================================================ */
-function initReset() {
-  dom.btnReset.addEventListener('click', () => {
-    state.uploadedFile = null;
-    state.extractedData = null;
-    dom.filePreview.classList.add('hidden');
-    dom.dropZone.classList.remove('hidden');
-    dom.fileInput.value = '';
-    dom.cvTextarea.value = '';
-    dom.charCount.textContent = '0';
-    clearError();
-    setLoading(false);
-    dom.dashboard.classList.add('hidden');
-    dom.emptyState.classList.remove('hidden');
-    // Reset result tab to profile
-    document.querySelector('[data-rtab="profile"]').click();
-  });
-}
 
 /* ============================================================
-   RENDER DASHBOARD
+   SHARED SVG ICONS
    ============================================================ */
-function renderDashboard(data) {
-  dom.emptyState.classList.add('hidden');
-  dom.dashboard.classList.remove('hidden');
+const ICON = {
+  delete: `<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>`,
+  add:    `<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/></svg>`,
+};
 
-  const na = v => (!v || (Array.isArray(v) && !v.length)) ? null : v;
-
-  // Avatar + Name
+/* ============================================================
+   RENDER HERO (name + contact chips) — always live
+   ============================================================ */
+function renderHero(data) {
   const displayName = data.name || 'Unknown Candidate';
   dom.avatar.textContent = initials(displayName);
   dom.cName.textContent = displayName;
 
-  // Contact chips
   dom.cContacts.innerHTML = '';
   const addChip = (iconSvg, text, href) => {
     const chip = document.createElement('span');
@@ -1139,17 +1124,21 @@ function renderDashboard(data) {
   if (data.domicile) addChip(`<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>`, data.domicile);
   if (data.linkedin) addChip(`<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd"/></svg>`, 'LinkedIn', data.linkedin);
   if (data.portfolio) addChip(`<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/></svg>`, 'Portfolio', data.portfolio);
+}
 
-  // Stats
+/* ============================================================
+   RENDER STATS BAR — always live
+   ============================================================ */
+function renderStats(data) {
   dom.statsBar.innerHTML = '';
   const stats = [
-    { label: 'Education',  value: data.education.length },
-    { label: 'Experience', value: data.experience.length },
-    { label: 'Tech Skills', value: data.techSkills.length },
-    { label: 'Soft Skills', value: data.softSkills.length },
-    { label: 'Languages',  value: data.languages.length },
+    { label: 'Education',      value: data.education.length },
+    { label: 'Experience',     value: data.experience.length },
+    { label: 'Tech Skills',    value: data.techSkills.length },
+    { label: 'Soft Skills',    value: data.softSkills.length },
+    { label: 'Languages',      value: data.languages.length },
     { label: 'Certifications', value: data.certifications.length },
-    { label: 'Projects',  value: data.projects.length },
+    { label: 'Projects',       value: data.projects.length },
   ];
   stats.forEach(s => {
     const el = document.createElement('div');
@@ -1157,120 +1146,19 @@ function renderDashboard(data) {
     el.innerHTML = `<span class="stat-value">${s.value}</span><span class="stat-label">${s.label}</span>`;
     dom.statsBar.appendChild(el);
   });
+}
 
-  // Profile Table
-  const tb = dom.profileTbody();
-  tb.innerHTML = '';
-  const profileRows = [
-    ['Full Name',    data.name],
-    ['Email',        data.email],
-    ['Phone',        data.phone],
-    ['Location',     data.domicile],
-    ['LinkedIn',     data.linkedin ? `<a href="${escapeHtml(data.linkedin)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.linkedin)}</a>` : null],
-    ['Portfolio',    data.portfolio ? `<a href="${escapeHtml(data.portfolio)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.portfolio)}</a>` : null],
-    ['Summary',      data.summary],
-  ];
-  profileRows.forEach(([label, value]) => {
-    const tr = document.createElement('tr');
-    const isHtml = label === 'LinkedIn' || label === 'Portfolio';
-    if (value) {
-      tr.innerHTML = `<td>${escapeHtml(label)}</td><td>${isHtml ? value : escapeHtml(value)}</td>`;
-    } else {
-      tr.innerHTML = `<td>${escapeHtml(label)}</td><td class="not-available">Not available</td>`;
-    }
-    tb.appendChild(tr);
-  });
-
-  // Education Timeline
-  dom.eduList.innerHTML = '';
-  if (data.education.length) {
-    data.education.forEach(e => {
-      const item = document.createElement('div');
-      item.className = 'timeline-item';
-      item.innerHTML = `
-        <div class="timeline-dot"></div>
-        <div class="timeline-body">
-          <div class="timeline-title">${escapeHtml(e.degree || 'Degree not specified')}</div>
-          <div class="timeline-sub">${escapeHtml(e.institution || 'Institution not specified')}</div>
-          <div class="timeline-date">${escapeHtml(e.period || '')}${e.gpa ? ` &nbsp;·&nbsp; GPA/IPK: ${escapeHtml(e.gpa)}` : ''}</div>
-          ${e.description.length ? `<div class="timeline-desc">${e.description.map(escapeHtml).join('<br>')}</div>` : ''}
-        </div>`;
-      dom.eduList.appendChild(item);
-    });
-  } else {
-    dom.eduList.innerHTML = '<div class="timeline-empty">No education records found</div>';
-  }
-
-  // Experience Timeline
-  dom.expList.innerHTML = '';
-  if (data.experience.length) {
-    data.experience.forEach(e => {
-      const item = document.createElement('div');
-      item.className = 'timeline-item';
-      item.innerHTML = `
-        <div class="timeline-dot"></div>
-        <div class="timeline-body">
-          <div class="timeline-title">${escapeHtml(e.title || 'Role not specified')}</div>
-          <div class="timeline-sub">${escapeHtml(e.company || 'Company not specified')}${e.location ? ` &nbsp;·&nbsp; ${escapeHtml(e.location)}` : ''}</div>
-          <div class="timeline-date">${escapeHtml(e.period || 'Period not specified')}</div>
-          ${e.description.length ? `<div class="timeline-desc"><ul style="list-style:disc;padding-left:16px;margin-top:4px">${e.description.slice(0, 5).map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul></div>` : ''}
-        </div>`;
-      dom.expList.appendChild(item);
-    });
-  } else {
-    dom.expList.innerHTML = '<div class="timeline-empty">No work experience records found</div>';
-  }
-
-  // Skills
-  dom.skillsCont.innerHTML = '';
-  const renderSkillGroup = (title, items, tagClass) => {
-    if (!items.length) return;
-    const grp = document.createElement('div');
-    grp.className = 'skill-group';
-    grp.innerHTML = `<div class="skill-group-title">${escapeHtml(title)}</div>
-      <div class="skill-tags">${items.map(s => `<span class="skill-tag ${tagClass}">${escapeHtml(s)}</span>`).join('')}</div>`;
-    dom.skillsCont.appendChild(grp);
-  };
-  renderSkillGroup('Technical Skills', data.techSkills, 'skill-tag-tech');
-  renderSkillGroup('Soft Skills', data.softSkills, 'skill-tag-soft');
-  if (!data.techSkills.length && !data.softSkills.length) {
-    dom.skillsCont.innerHTML = '<p class="skill-empty">No skills found</p>';
-  }
-
-  // Others: Languages, Certifications, Projects
-  dom.othersCont.innerHTML = '';
-  const renderOthersSection = (title, items, renderFn) => {
-    if (!items.length) return;
-    const sec = document.createElement('div');
-    sec.className = 'others-section';
-    sec.innerHTML = `<div class="others-title">${escapeHtml(title)}</div>
-      <ul class="others-list">${items.map(renderFn).join('')}</ul>`;
-    dom.othersCont.appendChild(sec);
-  };
-  renderOthersSection('Languages', data.languages, l =>
-    `<li>${escapeHtml(l.language)}${l.proficiency ? ` <span style="color:var(--text-muted)">(${escapeHtml(l.proficiency)})</span>` : ''}</li>`
-  );
-  renderOthersSection('Certifications', data.certifications, c =>
-    `<li>${escapeHtml(c.name)}${c.year ? ` <span style="color:var(--text-muted)">(${escapeHtml(c.year)})</span>` : ''}</li>`
-  );
-  renderOthersSection('Projects', data.projects, p =>
-    `<li><strong>${escapeHtml(p.name)}</strong>${p.description.length ? ` — ${escapeHtml(p.description[0])}` : ''}</li>`
-  );
-  if (!data.languages.length && !data.certifications.length && !data.projects.length) {
-    dom.othersCont.innerHTML = '<p class="skill-empty">No additional information found</p>';
-  }
-
-  // Raw Text
-  dom.rawText.textContent = data.rawText;
-
-  // Missing fields banner
+/* ============================================================
+   RENDER MISSING BANNER — always live
+   ============================================================ */
+function renderMissingBanner(data) {
   const missingFields = [];
-  if (!data.name)           missingFields.push('Name');
-  if (!data.email)          missingFields.push('Email');
-  if (!data.phone)          missingFields.push('Phone');
-  if (!data.domicile)       missingFields.push('Location');
-  if (!data.linkedin)       missingFields.push('LinkedIn');
-  if (!data.education.length) missingFields.push('Education');
+  if (!data.name)              missingFields.push('Name');
+  if (!data.email)             missingFields.push('Email');
+  if (!data.phone)             missingFields.push('Phone');
+  if (!data.domicile)          missingFields.push('Location');
+  if (!data.linkedin)          missingFields.push('LinkedIn');
+  if (!data.education.length)  missingFields.push('Education');
   if (!data.experience.length) missingFields.push('Work Experience');
   if (!data.techSkills.length) missingFields.push('Skills');
 
@@ -1280,6 +1168,527 @@ function renderDashboard(data) {
   } else {
     dom.missingBanner.classList.add('hidden');
   }
+}
+
+/* ============================================================
+   RENDER PROFILE TAB
+   ============================================================ */
+function renderProfileTab(data) {
+  const em = state.editMode;
+  const tb = dom.profileTbody();
+  tb.innerHTML = '';
+
+  // Field definitions: [label, stateKey, inputType, extraClass]
+  const profileFields = [
+    ['Full Name', 'name',     'text',     ''],
+    ['Email',     'email',    'email',    ''],
+    ['Phone',     'phone',    'tel',      ''],
+    ['Location',  'domicile', 'text',     ''],
+    ['LinkedIn',  'linkedin', 'url',      'edit-input-url'],
+    ['Portfolio', 'portfolio','url',      'edit-input-url'],
+    ['Summary',   'summary',  'textarea', ''],
+  ];
+
+  profileFields.forEach(([label, key, inputType, extraClass]) => {
+    const tr = document.createElement('tr');
+    const isLink = key === 'linkedin' || key === 'portfolio';
+    const val = data[key] || '';
+
+    if (em) {
+      // Edit mode: show input/textarea
+      const ctrl = inputType === 'textarea'
+        ? `<textarea class="edit-input ${extraClass}" data-field="${key}" rows="3">${escapeHtml(val)}</textarea>`
+        : `<input type="${inputType}" class="edit-input ${extraClass}" data-field="${key}" value="${escapeHtml(val)}" />`;
+      tr.innerHTML = `<td>${escapeHtml(label)}</td><td>${ctrl}</td>`;
+    } else {
+      // View mode
+      let display;
+      if (!val) {
+        display = `<span class="not-available">Not available</span>`;
+      } else if (isLink) {
+        display = `<a href="${escapeHtml(val)}" target="_blank" rel="noopener noreferrer">${escapeHtml(val)}</a>`;
+      } else {
+        display = escapeHtml(val);
+      }
+      tr.innerHTML = `<td>${escapeHtml(label)}</td><td>${display}</td>`;
+    }
+    tb.appendChild(tr);
+  });
+
+  if (em) {
+    // Live bind: update state on input/change
+    tb.querySelectorAll('.edit-input').forEach(input => {
+      const handler = () => {
+        const key = input.dataset.field;
+        const val = input.value.trim();
+        state.extractedData[key] = val || null;
+        // Sync hero (name, contacts) and stats immediately
+        renderHero(state.extractedData);
+        renderStats(state.extractedData);
+        renderMissingBanner(state.extractedData);
+      };
+      input.addEventListener('input', handler);
+      input.addEventListener('change', handler);
+    });
+  }
+}
+
+/* ============================================================
+   DELETE SVG BUTTON HELPER
+   ============================================================ */
+function deleteBtn(title) {
+  return `<button class="btn-delete-entry" title="${title}" aria-label="${title}">${ICON.delete}</button>`;
+}
+
+/* ============================================================
+   RENDER EDUCATION TAB
+   ============================================================ */
+function renderEducationTab(data) {
+  const em = state.editMode;
+  dom.eduList.innerHTML = '';
+
+  if (data.education.length === 0 && !em) {
+    dom.eduList.innerHTML = '<div class="timeline-empty">No education records found</div>';
+    return;
+  }
+
+  data.education.forEach((e, idx) => {
+    const item = document.createElement('div');
+    item.className = em ? 'timeline-item edit-mode-item' : 'timeline-item';
+
+    if (em) {
+      item.innerHTML = `
+        <div class="timeline-dot"></div>
+        <div class="timeline-fields">
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">Degree</span>
+            <input class="edit-input" data-edu="${idx}" data-subfield="degree" value="${escapeHtml(e.degree || '')}" placeholder="Degree / Programme" />
+          </div>
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">Institution</span>
+            <input class="edit-input" data-edu="${idx}" data-subfield="institution" value="${escapeHtml(e.institution || '')}" placeholder="University / School" />
+          </div>
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">Period</span>
+            <input class="edit-input edit-input-sm" data-edu="${idx}" data-subfield="period" value="${escapeHtml(e.period || '')}" placeholder="2018 – 2022" />
+          </div>
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">GPA / IPK</span>
+            <input class="edit-input edit-input-sm" data-edu="${idx}" data-subfield="gpa" value="${escapeHtml(e.gpa || '')}" placeholder="3.80" />
+          </div>
+        </div>
+        ${deleteBtn('Remove this education entry')}`;
+
+      // Bind input changes
+      item.querySelectorAll('.edit-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = +inp.dataset.edu;
+          const sf = inp.dataset.subfield;
+          state.extractedData.education[i][sf] = inp.value.trim();
+        });
+      });
+
+      // Delete entry
+      item.querySelector('.btn-delete-entry').addEventListener('click', () => {
+        state.extractedData.education.splice(idx, 1);
+        renderStats(state.extractedData);
+        renderMissingBanner(state.extractedData);
+        renderEducationTab(state.extractedData);
+      });
+
+    } else {
+      item.innerHTML = `
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <div class="timeline-title">${escapeHtml(e.degree || 'Degree not specified')}</div>
+          <div class="timeline-sub">${escapeHtml(e.institution || 'Institution not specified')}</div>
+          <div class="timeline-date">${escapeHtml(e.period || '')}${e.gpa ? ` &nbsp;·&nbsp; GPA/IPK: ${escapeHtml(e.gpa)}` : ''}</div>
+          ${e.description.length ? `<div class="timeline-desc">${e.description.map(escapeHtml).join('<br>')}</div>` : ''}
+        </div>`;
+    }
+    dom.eduList.appendChild(item);
+  });
+
+  if (em) {
+    const addBtn = document.createElement('button');
+    addBtn.className = 'btn-add-entry';
+    addBtn.innerHTML = `${ICON.add} Add Education Entry`;
+    addBtn.addEventListener('click', () => {
+      state.extractedData.education.push({ degree: '', institution: '', period: '', gpa: '', description: [] });
+      renderStats(state.extractedData);
+      renderMissingBanner(state.extractedData);
+      renderEducationTab(state.extractedData);
+      // Focus first input of new entry
+      const items = dom.eduList.querySelectorAll('.timeline-item');
+      const last = items[items.length - 1];
+      if (last) last.querySelector('input')?.focus();
+    });
+    dom.eduList.appendChild(addBtn);
+  }
+}
+
+/* ============================================================
+   RENDER EXPERIENCE TAB
+   ============================================================ */
+function renderExperienceTab(data) {
+  const em = state.editMode;
+  dom.expList.innerHTML = '';
+
+  if (data.experience.length === 0 && !em) {
+    dom.expList.innerHTML = '<div class="timeline-empty">No work experience records found</div>';
+    return;
+  }
+
+  data.experience.forEach((e, idx) => {
+    const item = document.createElement('div');
+    item.className = em ? 'timeline-item edit-mode-item' : 'timeline-item';
+
+    if (em) {
+      // Build description lines
+      const descLines = e.description.length
+        ? e.description.map((d, di) => `
+            <div class="desc-line-row">
+              <input class="edit-input" data-exp="${idx}" data-desc="${di}" value="${escapeHtml(d)}" placeholder="Responsibility / achievement" />
+              <button class="btn-delete-entry" data-exp="${idx}" data-desc-del="${di}" title="Remove this line" aria-label="Remove line">${ICON.delete}</button>
+            </div>`).join('')
+        : '';
+
+      item.innerHTML = `
+        <div class="timeline-dot"></div>
+        <div class="timeline-fields">
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">Title</span>
+            <input class="edit-input" data-exp="${idx}" data-subfield="title" value="${escapeHtml(e.title || '')}" placeholder="Job Title" />
+          </div>
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">Company</span>
+            <input class="edit-input" data-exp="${idx}" data-subfield="company" value="${escapeHtml(e.company || '')}" placeholder="Company name" />
+          </div>
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">Location</span>
+            <input class="edit-input edit-input-sm" data-exp="${idx}" data-subfield="location" value="${escapeHtml(e.location || '')}" placeholder="City, Country" />
+          </div>
+          <div class="timeline-field-row">
+            <span class="timeline-field-label">Period</span>
+            <input class="edit-input edit-input-sm" data-exp="${idx}" data-subfield="period" value="${escapeHtml(e.period || '')}" placeholder="Jan 2020 – Present" />
+          </div>
+          <div style="margin-top:6px">
+            <div class="timeline-field-desc">Responsibilities</div>
+            <div class="desc-lines" data-exp-desc="${idx}">${descLines}</div>
+            <div style="margin-top:6px">
+              <button class="btn-add-entry" data-exp-add-desc="${idx}" style="margin-top:4px;padding:4px 10px;font-size:11px;">
+                ${ICON.add} Add line
+              </button>
+            </div>
+          </div>
+        </div>
+        ${deleteBtn('Remove this work experience entry')}`;
+
+      // Bind subfield inputs
+      item.querySelectorAll('[data-subfield]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = +inp.dataset.exp;
+          state.extractedData.experience[i][inp.dataset.subfield] = inp.value.trim();
+        });
+      });
+
+      // Bind description inputs
+      item.querySelectorAll('[data-desc]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = +inp.dataset.exp;
+          const di = +inp.dataset.desc;
+          state.extractedData.experience[i].description[di] = inp.value.trim();
+        });
+      });
+
+      // Delete description lines
+      item.querySelectorAll('[data-desc-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = +btn.dataset.exp;
+          const di = +btn.dataset.descDel;
+          state.extractedData.experience[i].description.splice(di, 1);
+          renderExperienceTab(state.extractedData);
+        });
+      });
+
+      // Add description line
+      item.querySelector('[data-exp-add-desc]').addEventListener('click', () => {
+        const i = +item.querySelector('[data-exp-add-desc]').dataset.expAddDesc;
+        state.extractedData.experience[i].description.push('');
+        renderExperienceTab(state.extractedData);
+        // Focus newly added desc input
+        const descContainer = dom.expList.querySelectorAll(`[data-exp-desc="${i}"]`)[0];
+        if (descContainer) {
+          const inputs = descContainer.querySelectorAll('input');
+          inputs[inputs.length - 1]?.focus();
+        }
+      });
+
+      // Delete experience entry
+      item.querySelector('.btn-delete-entry').addEventListener('click', (ev) => {
+        // Make sure we hit the outer delete, not a desc-line delete
+        if (ev.target.closest('[data-desc-del]')) return;
+        state.extractedData.experience.splice(idx, 1);
+        renderStats(state.extractedData);
+        renderMissingBanner(state.extractedData);
+        renderExperienceTab(state.extractedData);
+      });
+
+    } else {
+      item.innerHTML = `
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <div class="timeline-title">${escapeHtml(e.title || 'Role not specified')}</div>
+          <div class="timeline-sub">${escapeHtml(e.company || 'Company not specified')}${e.location ? ` &nbsp;·&nbsp; ${escapeHtml(e.location)}` : ''}</div>
+          <div class="timeline-date">${escapeHtml(e.period || 'Period not specified')}</div>
+          ${e.description.length ? `<div class="timeline-desc"><ul style="list-style:disc;padding-left:16px;margin-top:4px">${e.description.slice(0, 5).map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul></div>` : ''}
+        </div>`;
+    }
+    dom.expList.appendChild(item);
+  });
+
+  if (em) {
+    const addBtn = document.createElement('button');
+    addBtn.className = 'btn-add-entry';
+    addBtn.innerHTML = `${ICON.add} Add Work Experience Entry`;
+    addBtn.addEventListener('click', () => {
+      state.extractedData.experience.push({ title: '', company: '', location: '', period: '', description: [] });
+      renderStats(state.extractedData);
+      renderMissingBanner(state.extractedData);
+      renderExperienceTab(state.extractedData);
+      const items = dom.expList.querySelectorAll('.timeline-item');
+      const last = items[items.length - 1];
+      if (last) last.querySelector('input')?.focus();
+    });
+    dom.expList.appendChild(addBtn);
+  }
+}
+
+/* ============================================================
+   RENDER SKILLS TAB
+   ============================================================ */
+function renderSkillsTab(data) {
+  const em = state.editMode;
+  dom.skillsCont.innerHTML = '';
+
+  const renderSkillGroup = (title, items, tagClass, stateKey) => {
+    const grp = document.createElement('div');
+    grp.className = 'skill-group';
+
+    const tagsHtml = items.map((s, si) => `
+      <span class="skill-tag ${tagClass}" data-skill-idx="${si}" data-skill-key="${stateKey}">
+        ${escapeHtml(s)}
+        <span class="tag-delete" title="Remove skill" aria-label="Remove ${escapeHtml(s)}">${ICON.delete}</span>
+      </span>`).join('');
+
+    grp.innerHTML = `
+      <div class="skill-group-title">${escapeHtml(title)}</div>
+      <div class="skill-tags">${tagsHtml}</div>
+      <div class="add-skill-row">
+        <input type="text" class="edit-input" placeholder="Add skill…" data-skill-add="${stateKey}" />
+        <button class="btn-add-inline" data-skill-confirm="${stateKey}">${ICON.add} Add</button>
+      </div>`;
+
+    if (em) {
+      // Delete skill
+      grp.querySelectorAll('.tag-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tag = btn.closest('.skill-tag');
+          const si = +tag.dataset.skillIdx;
+          const key = tag.dataset.skillKey;
+          state.extractedData[key].splice(si, 1);
+          renderStats(state.extractedData);
+          renderMissingBanner(state.extractedData);
+          renderSkillsTab(state.extractedData);
+        });
+      });
+
+      // Add skill (button click or Enter)
+      const addInput = grp.querySelector(`[data-skill-add="${stateKey}"]`);
+      const addConfirm = grp.querySelector(`[data-skill-confirm="${stateKey}"]`);
+      const doAdd = () => {
+        const val = addInput.value.trim();
+        if (!val) return;
+        if (!state.extractedData[stateKey].includes(val)) {
+          state.extractedData[stateKey].push(val);
+          renderStats(state.extractedData);
+          renderMissingBanner(state.extractedData);
+          renderSkillsTab(state.extractedData);
+        } else {
+          addInput.value = '';
+        }
+      };
+      addConfirm.addEventListener('click', doAdd);
+      addInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doAdd(); } });
+    }
+
+    dom.skillsCont.appendChild(grp);
+  };
+
+  if (data.techSkills.length || em) {
+    renderSkillGroup('Technical Skills', data.techSkills, 'skill-tag-tech', 'techSkills');
+  }
+  if (data.softSkills.length || em) {
+    renderSkillGroup('Soft Skills', data.softSkills, 'skill-tag-soft', 'softSkills');
+  }
+  if (!data.techSkills.length && !data.softSkills.length && !em) {
+    dom.skillsCont.innerHTML = '<p class="skill-empty">No skills found</p>';
+  }
+}
+
+/* ============================================================
+   RENDER OTHERS TAB (Languages, Certifications, Projects)
+   ============================================================ */
+function renderOthersTab(data) {
+  const em = state.editMode;
+  dom.othersCont.innerHTML = '';
+
+  /* ----- Languages ----- */
+  const langSec = document.createElement('div');
+  langSec.className = 'others-section';
+  const langItemsHtml = data.languages.map((l, li) => `
+    <li>
+      <span class="item-text">${escapeHtml(l.language)}${l.proficiency ? ` <span style="color:var(--text-muted)">(${escapeHtml(l.proficiency)})</span>` : ''}</span>
+      <span class="item-delete" data-lang-del="${li}" title="Remove">${ICON.delete}</span>
+    </li>`).join('');
+  langSec.innerHTML = `
+    <div class="others-title">Languages</div>
+    <ul class="others-list">${langItemsHtml || '<li style="color:var(--text-muted);font-style:italic;padding-left:0">None</li>'}</ul>
+    <div class="add-item-row" id="addLangRow">
+      <input type="text" class="edit-input" id="addLangName" placeholder="Language" />
+      <input type="text" class="edit-input edit-input-sm" id="addLangProf" placeholder="Proficiency" />
+      <button class="btn-add-inline" id="addLangBtn">${ICON.add} Add</button>
+    </div>`;
+
+  if (em) {
+    langSec.querySelectorAll('[data-lang-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.extractedData.languages.splice(+btn.dataset.langDel, 1);
+        renderStats(state.extractedData); renderOthersTab(state.extractedData);
+      });
+    });
+    langSec.querySelector('#addLangBtn').addEventListener('click', () => {
+      const name = langSec.querySelector('#addLangName').value.trim();
+      const prof = langSec.querySelector('#addLangProf').value.trim();
+      if (!name) return;
+      state.extractedData.languages.push({ language: name, proficiency: prof });
+      renderStats(state.extractedData); renderOthersTab(state.extractedData);
+    });
+    langSec.querySelector('#addLangName').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); langSec.querySelector('#addLangBtn').click(); }
+    });
+  }
+  dom.othersCont.appendChild(langSec);
+
+  /* ----- Certifications ----- */
+  const certSec = document.createElement('div');
+  certSec.className = 'others-section';
+  const certItemsHtml = data.certifications.map((c, ci) => `
+    <li>
+      <span class="item-text">${escapeHtml(c.name)}${c.year ? ` <span style="color:var(--text-muted)">(${escapeHtml(c.year)})</span>` : ''}</span>
+      <span class="item-delete" data-cert-del="${ci}" title="Remove">${ICON.delete}</span>
+    </li>`).join('');
+  certSec.innerHTML = `
+    <div class="others-title">Certifications</div>
+    <ul class="others-list">${certItemsHtml || '<li style="color:var(--text-muted);font-style:italic;padding-left:0">None</li>'}</ul>
+    <div class="add-item-row" id="addCertRow">
+      <input type="text" class="edit-input" id="addCertName" placeholder="Certification name" />
+      <input type="text" class="edit-input edit-input-sm" id="addCertYear" placeholder="Year" />
+      <button class="btn-add-inline" id="addCertBtn">${ICON.add} Add</button>
+    </div>`;
+
+  if (em) {
+    certSec.querySelectorAll('[data-cert-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.extractedData.certifications.splice(+btn.dataset.certDel, 1);
+        renderStats(state.extractedData); renderOthersTab(state.extractedData);
+      });
+    });
+    certSec.querySelector('#addCertBtn').addEventListener('click', () => {
+      const name = certSec.querySelector('#addCertName').value.trim();
+      const year = certSec.querySelector('#addCertYear').value.trim();
+      if (!name) return;
+      state.extractedData.certifications.push({ name, year });
+      renderStats(state.extractedData); renderOthersTab(state.extractedData);
+    });
+    certSec.querySelector('#addCertName').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); certSec.querySelector('#addCertBtn').click(); }
+    });
+  }
+  dom.othersCont.appendChild(certSec);
+
+  /* ----- Projects ----- */
+  const projSec = document.createElement('div');
+  projSec.className = 'others-section';
+  const projItemsHtml = data.projects.map((p, pi) => `
+    <li>
+      <span class="item-text"><strong>${escapeHtml(p.name)}</strong>${p.description.length ? ` — ${escapeHtml(p.description[0])}` : ''}</span>
+      <span class="item-delete" data-proj-del="${pi}" title="Remove">${ICON.delete}</span>
+    </li>`).join('');
+  projSec.innerHTML = `
+    <div class="others-title">Projects</div>
+    <ul class="others-list">${projItemsHtml || '<li style="color:var(--text-muted);font-style:italic;padding-left:0">None</li>'}</ul>
+    <div class="add-item-row" id="addProjRow">
+      <input type="text" class="edit-input" id="addProjName" placeholder="Project name" />
+      <input type="text" class="edit-input" id="addProjDesc" placeholder="Short description (optional)" />
+      <button class="btn-add-inline" id="addProjBtn">${ICON.add} Add</button>
+    </div>`;
+
+  if (em) {
+    projSec.querySelectorAll('[data-proj-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.extractedData.projects.splice(+btn.dataset.projDel, 1);
+        renderStats(state.extractedData); renderOthersTab(state.extractedData);
+      });
+    });
+    projSec.querySelector('#addProjBtn').addEventListener('click', () => {
+      const name = projSec.querySelector('#addProjName').value.trim();
+      const desc = projSec.querySelector('#addProjDesc').value.trim();
+      if (!name) return;
+      state.extractedData.projects.push({ name, description: desc ? [desc] : [] });
+      renderStats(state.extractedData); renderOthersTab(state.extractedData);
+    });
+    projSec.querySelector('#addProjName').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); projSec.querySelector('#addProjBtn').click(); }
+    });
+  }
+  dom.othersCont.appendChild(projSec);
+}
+
+/* ============================================================
+   RENDER DASHBOARD — full initial render
+   ============================================================ */
+function renderDashboard(data) {
+  dom.emptyState.classList.add('hidden');
+  dom.dashboard.classList.remove('hidden');
+
+  renderHero(data);
+  renderStats(data);
+  renderProfileTab(data);
+  renderEducationTab(data);
+  renderExperienceTab(data);
+  renderSkillsTab(data);
+  renderOthersTab(data);
+
+  // Raw Text
+  dom.rawText.textContent = data.rawText;
+
+  renderMissingBanner(data);
+}
+
+/* ============================================================
+   RE-RENDER ALL EDITABLE TABS (called when edit mode toggles)
+   ============================================================ */
+function rerenderAllTabs() {
+  const data = state.extractedData;
+  if (!data) return;
+  renderProfileTab(data);
+  renderEducationTab(data);
+  renderExperienceTab(data);
+  renderSkillsTab(data);
+  renderOthersTab(data);
+  // Apply/remove .edit-mode class on dashboard
+  dom.dashboard.classList.toggle('edit-mode', state.editMode);
 }
 
 /* ============================================================
@@ -1406,6 +1815,54 @@ function initExports() {
 }
 
 /* ============================================================
+   EDIT MODE — toggle and Done button
+   ============================================================ */
+function setEditMode(active) {
+  state.editMode = active;
+  dom.btnEditToggle.classList.toggle('active', active);
+  dom.btnEditToggle.setAttribute('aria-pressed', String(active));
+  dom.btnEditToggle.innerHTML = active
+    ? `<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Done`
+    : `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg> Edit`;
+  dom.editModeBanner.classList.toggle('hidden', !active);
+  rerenderAllTabs();
+}
+
+function initEditMode() {
+  dom.btnEditToggle.addEventListener('click', () => setEditMode(!state.editMode));
+  dom.btnEditDone.addEventListener('click', () => setEditMode(false));
+}
+
+/* ============================================================
+   RESET — clears all state including edit mode
+   ============================================================ */
+function initReset() {
+  dom.btnReset.addEventListener('click', () => {
+    // Exit edit mode silently
+    if (state.editMode) {
+      state.editMode = false;
+      dom.btnEditToggle.classList.remove('active');
+      dom.btnEditToggle.setAttribute('aria-pressed', 'false');
+      dom.btnEditToggle.innerHTML = `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg> Edit`;
+      dom.editModeBanner.classList.add('hidden');
+      dom.dashboard.classList.remove('edit-mode');
+    }
+    state.uploadedFile = null;
+    state.extractedData = null;
+    dom.filePreview.classList.add('hidden');
+    dom.dropZone.classList.remove('hidden');
+    dom.fileInput.value = '';
+    dom.cvTextarea.value = '';
+    dom.charCount.textContent = '0';
+    clearError();
+    setLoading(false);
+    dom.dashboard.classList.add('hidden');
+    dom.emptyState.classList.remove('hidden');
+    document.querySelector('[data-rtab="profile"]').click();
+  });
+}
+
+/* ============================================================
    INIT
    ============================================================ */
 function init() {
@@ -1417,6 +1874,7 @@ function init() {
   initExtract();
   initReset();
   initExports();
+  initEditMode();
 }
 
 document.addEventListener('DOMContentLoaded', init);

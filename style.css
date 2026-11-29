@@ -728,3 +728,272 @@ body {
   .panel-results { box-shadow: none; }
   .rtab-content { display: block !important; }
 }
+
+/* ============================================================
+   EDIT MODE — Button Toggle
+   ============================================================ */
+.btn-edit-toggle {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+}
+.btn-edit-toggle:hover {
+  background: var(--blue-10);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.btn-edit-toggle.active {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+.btn-edit-toggle.active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* ============================================================
+   EDIT MODE — Banner
+   ============================================================ */
+.edit-mode-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px;
+  background: #e8f1ff;
+  border-bottom: 2px solid var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue-70);
+}
+.edit-mode-banner svg { width: 14px; height: 14px; flex-shrink: 0; }
+.edit-mode-banner span { flex: 1; }
+.edit-done-btn {
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition);
+  white-space: nowrap;
+}
+.edit-done-btn:hover { background: var(--accent-hover); }
+
+/* ============================================================
+   EDIT MODE — General editable state
+   The .edit-mode class is added to #resultsDashboard when active.
+   ============================================================ */
+
+/* Inline text inputs used inside edit mode */
+.edit-input {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--white);
+  border: 1.5px solid var(--blue-30, #a6c8ff);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+  min-width: 60px;
+}
+.edit-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--blue-20);
+}
+.edit-input.edit-input-sm {
+  font-size: 12px;
+  padding: 3px 7px;
+  max-width: 160px;
+}
+.edit-input.edit-input-url {
+  font-size: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  max-width: 320px;
+}
+textarea.edit-input {
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   EDIT MODE — Profile table row
+   ============================================================ */
+.edit-mode .info-table td:last-child {
+  /* give value cells room for the input */
+  padding-right: 2px;
+}
+
+/* ============================================================
+   EDIT MODE — Timeline item (Education / Experience)
+   ============================================================ */
+.timeline-item.edit-mode-item {
+  border: 1.5px solid var(--blue-20);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  background: #f8fbff;
+  gap: 12px;
+}
+.timeline-fields { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.timeline-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timeline-field-label {
+  flex-shrink: 0;
+  width: 80px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: .3px;
+  text-align: right;
+}
+.timeline-field-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: .3px;
+  margin-bottom: 4px;
+}
+.desc-lines { display: flex; flex-direction: column; gap: 4px; }
+.desc-line-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.desc-line-row .edit-input { flex: 1; font-size: 12px; padding: 3px 7px; }
+
+/* ============================================================
+   EDIT MODE — Add entry button (Education / Experience / Others)
+   ============================================================ */
+.btn-add-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--blue-10);
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background var(--transition), border-color var(--transition);
+  width: 100%;
+  justify-content: center;
+}
+.btn-add-entry:hover { background: var(--blue-20); }
+.btn-add-entry svg { width: 14px; height: 14px; }
+
+/* ============================================================
+   EDIT MODE — Delete (remove) button
+   ============================================================ */
+.btn-delete-entry {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  padding: 0;
+}
+.btn-delete-entry:hover {
+  background: var(--red-10);
+  color: var(--red-50);
+  border-color: var(--red-50);
+}
+.btn-delete-entry svg { width: 12px; height: 12px; pointer-events: none; }
+
+/* Delete button on skill tags */
+.skill-tag .tag-delete {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 5px;
+  cursor: pointer;
+  opacity: .6;
+  border-radius: 50%;
+  transition: opacity var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+.skill-tag .tag-delete svg { width: 10px; height: 10px; pointer-events: none; }
+.skill-tag .tag-delete:hover { opacity: 1; background: rgba(0,0,0,.12); }
+.edit-mode .skill-tag .tag-delete { display: flex; }
+.edit-mode .skill-tag { cursor: default; }
+.edit-mode .skill-tag:hover { transform: none; }
+
+/* Delete button on others-list items */
+/* NOTE: base .others-list li is position:relative with ::before dot — keep as-is;
+   only add flex layout when item-delete is present (edit mode). */
+.edit-mode .others-list li { display: flex; align-items: flex-start; gap: 6px; }
+.others-list li .item-delete {
+  display: none;
+  flex-shrink: 0;
+  margin-left: auto;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color var(--transition);
+  padding: 0 2px;
+}
+.others-list li .item-delete svg { width: 12px; height: 12px; pointer-events: none; }
+.others-list li .item-delete:hover { color: var(--red-50); }
+.edit-mode .others-list li .item-delete { display: inline-flex; }
+
+/* Add skill / add item rows */
+.add-skill-row, .add-item-row {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.edit-mode .add-skill-row,
+.edit-mode .add-item-row { display: flex; }
+.add-skill-row .edit-input,
+.add-item-row .edit-input { flex: 1; font-size: 12px; padding: 4px 8px; }
+.btn-add-inline {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition);
+}
+.btn-add-inline:hover { background: var(--accent-hover); }
+.btn-add-inline svg { width: 11px; height: 11px; }
+
+/* ============================================================
+   EDIT MODE — Others list editable text
+   ============================================================ */
+.others-list li .item-text { flex: 1; min-width: 0; }
+
+/* ============================================================
+   EDIT MODE — Responsive
+   ============================================================ */
+@media (max-width: 480px) {
+  .edit-mode-banner { padding: 8px 16px; }
+  .timeline-field-label { width: 64px; font-size: 10px; }
+}

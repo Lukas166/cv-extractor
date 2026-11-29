@@ -173,6 +173,10 @@
             </div>
           </div>
           <div class="export-row">
+            <button class="btn btn-sm btn-edit-toggle" id="btnEditToggle" title="Edit extraction results" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+              Edit
+            </button>
             <button class="btn btn-sm btn-outline" id="btnCopy" title="Copy extracted data as text">
               <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
               Copy
@@ -190,6 +194,13 @@
 
         <!-- Stats Bar -->
         <div class="stats-bar" id="statsBar"></div>
+
+        <!-- Edit Mode Banner -->
+        <div class="edit-mode-banner hidden" id="editModeBanner" role="status">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+          <span>Edit mode active — changes update exports automatically.</span>
+          <button class="edit-done-btn" id="btnEditDone" aria-label="Done editing">Done</button>
+        </div>
 
         <!-- Tabs inside results -->
         <div class="result-tabs" role="tablist" aria-label="Result sections">
